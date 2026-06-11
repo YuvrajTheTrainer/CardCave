@@ -1,0 +1,36 @@
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50) UNIQUE,
+    email VARCHAR(255) UNIQUE,
+    password_hash TEXT,
+    avatar TEXT,
+    balance DECIMAL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE auctions (
+    id SERIAL PRIMARY KEY,
+    seller_id INT REFERENCES users(id),
+    title VARCHAR(255),
+    description TEXT,
+    starting_bid DECIMAL,
+    current_bid DECIMAL,
+    status VARCHAR(20),
+    end_time TIMESTAMP
+);
+
+CREATE TABLE bids (
+    id SERIAL PRIMARY KEY,
+    auction_id INT REFERENCES auctions(id),
+    bidder_id INT REFERENCES users(id),
+    amount DECIMAL,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE livestreams (
+    id SERIAL PRIMARY KEY,
+    seller_id INT REFERENCES users(id),
+    title VARCHAR(255),
+    viewers INT DEFAULT 0,
+    is_live BOOLEAN DEFAULT FALSE
+);
